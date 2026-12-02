@@ -1,78 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DiwaPAY Support - Demo</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiwaPAY - Demo</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="phone">
-<header class="hero">
-  <div class="logo">dp</div>
-  <h2>DiwaPAY</h2>
-  <span class="demo">DEMO ONLY</span>
-</header>
+<div class="container">
+  <div class="logo">Diwa<span>PAY</span></div>
+  <p class="demo">DEMO WEBSITE — Do not enter real credentials</p>
+  <h2>Welcome Back</h2>
+  <p class="subtitle">Login to your DiwaPAY account</p>
 
-<section id="login" class="screen">
-  <div class="notice">Training demo only. Do not enter real account details.</div>
-  <label>Phone Number</label>
-  <input value="Sample phone number" readonly>
-  <label>Password</label>
-  <input value="Not collected in this demo" readonly>
-  <label>6 Digit PIN</label>
-  <input value="Not collected in this demo" readonly>
+  <form id="loginForm">
+    <label>Registered Mobile Number</label>
+    <input type="tel" placeholder="Enter demo mobile number" required>
 
-  <p><a href="#" onclick="show('register');return false">Register</a></p>
+    <label>Password</label>
+    <input type="password" placeholder="Demo password only" required>
 
-  <label class="agree">
-    <input type="checkbox" id="agree">
-    I agree to the Demo Privacy Notice
-  </label>
+    <label>Transaction PIN (Demo only)</label>
+    <input type="password" placeholder="Do not enter real PIN" maxlength="6">
 
-  <button onclick="demo('Login demo button clicked','loginStatus')">Login Demo</button>
-  <button class="secondary" onclick="show('reset')">Forgot Password</button>
-  <p id="loginStatus"></p>
-</section>
+    <div class="remember">
+      <label><input type="checkbox"> Remember Me</label>
+      <a href="#" onclick="showMessage('Demo: Password reset page')">Forgot Password?</a>
+    </div>
 
-<section id="register" class="screen hidden">
-  <h3>Register</h3>
-  <div class="notice">Demo registration. No account is created.</div>
-  <label>Display Name</label>
-  <input id="demoName" placeholder="Demo User">
-  <label>Phone Number</label>
-  <input value="Not collected" readonly>
-  <label>OTP Code</label>
-  <input value="Not collected" readonly>
-  <label>Invite Code</label>
-  <input value="DEMO" readonly>
-  <button onclick="demo('Register demo button clicked','registerStatus')">Sign Up Demo</button>
-  <p id="registerStatus"></p>
-  <button class="secondary" onclick="show('login')">Back to Login</button>
-</section>
+    <button type="submit">LOGIN</button>
+  </form>
 
-<section id="otp" class="screen hidden">
-  <h3>OTP Verification Demo</h3>
-  <div class="notice">No OTP is sent or requested.</div>
-  <p>Verification flow preview only.</p>
-  <button onclick="demo('OTP demo send clicked','otpStatus')">Simulate Send OTP</button>
-  <button onclick="demo('OTP demo confirm clicked','otpStatus')">Simulate Confirm</button>
-  <p id="otpStatus"></p>
-  <button class="secondary" onclick="show('login')">Back</button>
-</section>
+  <p class="register">Don't have an account?
+    <a href="#" onclick="showMessage('Demo: Registration page')">Register</a>
+  </p>
+  <p class="privacy">
+    By continuing, you agree to our
+    <a href="#" onclick="showMessage('Demo Privacy Agreement')">Privacy Agreement</a>
+  </p>
+</div>
 
-<section id="reset" class="screen hidden">
-  <h3>Reset Password</h3>
-  <div class="notice">Password recovery is not active in this demo.</div>
-  <p>Reset request simulation only.</p>
-  <button onclick="demo('Password reset demo clicked','resetStatus')">Simulate Reset</button>
-  <p id="resetStatus"></p>
-  <button class="secondary" onclick="show('login')">Back</button>
-</section>
-
-<footer>Independent UI Demonstration • Not a live payment service</footer>
-</main>
-<script src="/app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
